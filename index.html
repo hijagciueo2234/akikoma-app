@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="空きコマッチング">
+  <title>空きコマッチング — 学内空きコマ活用マッチング</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="viewport-wrapper">
+  <div id="phone-shell">
+
+    <!-- 装飾背景レイヤー (Figma パステルブロブ & ドットグリッド) -->
+    <div id="global-deco-layer" class="deco-layer hidden">
+      <div class="blob blob-mint-tl"></div>
+      <div class="blob blob-yellow-tr"></div>
+      <div class="blob blob-peach-bl"></div>
+      <div class="blob blob-mint-br"></div>
+      <div class="dot-grid-tl"></div>
+    </div>
+
+    <!-- =======================================================================
+         SCREEN 1: スタート画面 (Figma Frame 1 + Slide 3「はじめる/ログイン」)
+         ======================================================================= -->
+    <section id="view-start" class="screen start-screen">
+      <div class="classroom-backdrop"></div>
+
+      <div class="start-brand-block">
+        <div id="start-mascot-slot"></div>
+        <h1 class="brand-wordmark">
+          <span class="w-teal">空きコマ</span><span class="w-yellow">ッチング</span>
+        </h1>
+        <p class="brand-tagline">空きコマを、つながる時間に。</p>
+      </div>
+
+      <div class="start-pillars-card">
+        <div class="pillar-item">
+          <div class="pillar-icon">📅</div>
+          <div class="pillar-title teal">空きコマを登録</div>
+          <div class="pillar-desc">あなたの空き時間を<br>シェアしよう</div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon">🧩</div>
+          <div class="pillar-title orange">相手とマッチング</div>
+          <div class="pillar-desc">同じ空きコマの人を<br>見つけよう</div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon">💬</div>
+          <div class="pillar-title teal">一緒に充実した時間を</div>
+          <div class="pillar-desc">勉強も、ランチも、<br>なんでも一緒に！</div>
+        </div>
+      </div>
+
+      <div class="start-handwritten">
+        <span>空いた時間に、新しい出会いを。</span> ✨
+      </div>
+
+      <div class="start-cta-group">
+        <button id="btn-start-signup" class="btn btn-teal-cta btn-block">はじめる（新規登録）</button>
+        <button id="btn-start-login" class="btn btn-outline-teal btn-block">ログイン</button>
+        <button id="pwa-install-button" class="btn btn-soft btn-block hidden">スマホにアプリとして追加</button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 2: ログイン / 新規登録 (Figma Frame 2 + Slide 3セキュリティ考慮)
+         ======================================================================= -->
+    <section id="view-auth" class="screen hidden">
+      <div class="auth-top-bar">
+        <button id="btn-auth-back" class="icon-btn-circle" aria-label="戻る">←</button>
+        <span style="font-size:0.74rem; color:var(--text-sub); font-weight:700;">学内限定認証</span>
+      </div>
+
+      <div style="text-align:center; padding: 2px 16px;">
+        <div id="auth-mascot-slot"></div>
+        <div class="brand-wordmark" style="font-size:1.55rem; margin-top:2px;">
+          <span class="w-teal">空きコマ</span><span class="w-yellow">ッチング</span>
+        </div>
+        <p class="brand-tagline" style="font-size:0.78rem;">空きコマを、つながる時間に。</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button id="tab-auth-login" class="auth-tab active">ログイン</button>
+          <button id="tab-auth-signup" class="auth-tab">新規登録</button>
+        </div>
+
+        <p id="auth-subtitle" style="font-size:0.74rem; color:var(--text-sub); text-align:center; margin:0 0 12px;">
+          アカウントにログインして利用を開始しましょう。
+        </p>
+
+        <form id="auth-form">
+          <div class="form-group">
+            <label class="form-label">メールアドレス</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="auth-email" class="form-control has-left-icon" placeholder="例) student@c.ac.jp" required>
+            </div>
+            <div id="auth-domain-hint" style="font-size:0.68rem; color:var(--teal-deep); margin-top:4px;">
+              ※学内ドメインから大学を自動判別します（テスト用: <code>@c.ac.jp</code> / <code>@univ.jp</code>）
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">パスワード</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="auth-password" class="form-control has-left-icon" placeholder="パスワードを入力" style="padding-right:38px;" required>
+              <button type="button" id="btn-toggle-pw" style="position:absolute; right:10px; background:none; border:none; cursor:pointer; font-size:0.95rem;" aria-label="パスワード表示切替">👁️</button>
+            </div>
+            <div id="auth-forgot-wrap" style="text-align:right; margin-top:4px;">
+              <button type="button" id="btn-forgot-pw" style="background:none; border:none; color:var(--teal-deep); font-size:0.7rem; cursor:pointer; text-decoration:underline;">
+                パスワードをお忘れの方はこちら
+              </button>
+            </div>
+          </div>
+
+          <div id="auth-error-msg" style="font-size:0.74rem; color:var(--danger-text); font-weight:700; margin-bottom:8px;"></div>
+
+          <button type="submit" id="btn-auth-submit" class="btn btn-teal-cta btn-block">ログイン</button>
+        </form>
+
+        <div class="divider-text">または</div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" id="btn-oauth-google" class="btn-social">
+            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Googleでログイン
+          </button>
+          <button type="button" id="btn-oauth-apple" class="btn-social">
+            <span></span> Appleでログイン
+          </button>
+          <button type="button" id="btn-oauth-line" class="btn-social">
+            <span style="color:#06c755; font-weight:900;">LINE</span> LINEでログイン
+          </button>
+        </div>
+
+        <div style="text-align:center; margin-top:12px; font-size:0.72rem; color:var(--text-sub);">
+          <span id="auth-switch-hint">アカウントをお持ちでない方はこちら</span><br>
+          <button type="button" id="btn-auth-switch-mode" style="background:none; border:none; color:var(--teal-deep); font-weight:700; text-decoration:underline; cursor:pointer; font-size:0.76rem; margin-top:2px;">
+            新規アカウントを作成
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 3: オンボーディング 1/2 — プロフィール設定 (Figma Frame 5 + Slide 22, 33)
+         ======================================================================= -->
+    <section id="view-onboarding-profile" class="screen hidden" style="padding: 12px 16px 26px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+        <button id="btn-onb-prof-back" class="icon-btn-circle" aria-label="戻る">←</button>
+        <span class="stepper-pill">ステップ 1 / 2</span>
+      </div>
+
+      <div style="text-align:center; margin-bottom:6px;">
+        <div style="font-size:1.5rem;">📝</div>
+        <h2 style="margin:2px 0; font-size:1.18rem; font-weight:900; color:var(--teal-deep);">プロフィールを作成しましょう</h2>
+        <p style="margin:0; font-size:0.72rem; color:var(--text-sub);">
+          あなたのことを知ってもらうために、プロフィールを入力してください。<br>
+          <span id="onb-detected-uni" style="color:var(--teal-deep); font-weight:700;"></span>
+        </p>
+      </div>
+
+      <!-- 画像アップロード (写真なんでもOK / 匿名アイコン選択も可) -->
+      <div class="avatar-upload-box">
+        <label class="avatar-circle-lg" for="onb-avatar-file" title="写真を変更">
+          <img id="onb-avatar-preview" src="" alt="アバター">
+          <span class="avatar-cam-badge">📷</span>
+        </label>
+        <input type="file" id="onb-avatar-file" accept="image/*" class="hidden">
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <button type="button" id="btn-onb-random-avatar" class="btn btn-soft btn-sm">🎨 匿名アイコン切替</button>
+        </div>
+        <span style="font-size:0.65rem; color:var(--text-muted); margin-top:4px;">匿名OK・顔写真以外も設定できます</span>
+      </div>
+
+      <div class="auth-card" style="margin: 0;">
+        <div class="form-group">
+          <label class="form-label">名前（ニックネーム可）<span class="tag-required">必須</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="onb-name" class="form-control has-left-icon" maxlength="20" placeholder="例) 田中 太郎 / たろう@建築">
+          </div>
+          <div class="char-counter"><span id="onb-name-count">0</span>/20文字</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">学部（コース）<span class="tag-required">必須</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">🎓</span>
+            <select id="onb-dept" class="form-control has-left-icon"></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">学年<span class="tag-required">必須</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">📚</span>
+            <select id="onb-grade" class="form-control has-left-icon">
+              <option value="">選択してください</option>
+              <option value="1年">1年</option>
+              <option value="2年">2年</option>
+              <option value="3年">3年</option>
+              <option value="4年">4年</option>
+              <option value="大学院">大学院</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">性別<span class="tag-optional">任意</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">⚧️</span>
+            <select id="onb-gender" class="form-control has-left-icon">
+              <option value="回答しない">回答しない（非公開）</option>
+              <option value="男性">男性</option>
+              <option value="女性">女性</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+          <div style="font-size:0.65rem; color:var(--text-muted); margin-top:3px;">
+            ※マッチング時の性別指定フィルターは行いません（Slide 24/33準拠）
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">趣味・興味<span class="tag-optional">任意</span></label>
+          <div class="input-wrap">
+            <span class="input-icon">✨</span>
+            <input type="text" id="onb-hobbies" class="form-control has-left-icon" placeholder="例) カフェ巡り、映画、ゲーム、プログラミング">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">自己紹介<span class="tag-optional">任意</span></label>
+          <textarea id="onb-bio" class="form-control" maxlength="200" placeholder="例) はじめまして！空きコマにカフェ行ったり、勉強したりしたいです☕"></textarea>
+          <div class="char-counter"><span id="onb-bio-count">0</span>/200文字</div>
+        </div>
+
+        <div class="tip-banner">
+          <span class="tip-banner-icon">💡</span>
+          <div>
+            <div class="tip-banner-title">プロフィールのポイント</div>
+            <div>丁寧でわかりやすいプロフィールは、相手の興味を引き、マッチング率を高めるポイントになります！</div>
+          </div>
+        </div>
+
+        <div id="onb-prof-error" style="color:var(--danger-text); font-size:0.74rem; font-weight:700; margin-top:8px;"></div>
+
+        <button id="btn-onb-prof-next" class="btn btn-teal-cta btn-block" style="margin-top:14px;">
+          次へ（時間割・空きコマ設定）
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 4: オンボーディング 2/2 — 初回時間割設定 (Figma Frame 6)
+         ======================================================================= -->
+    <section id="view-onboarding-timetable" class="screen hidden" style="padding: 12px 14px 26px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <button id="btn-onb-tt-back" class="icon-btn-circle" aria-label="戻る">←</button>
+        <div class="header-title-center" style="font-size:1.05rem;">
+          <span id="onb-tt-mascot"></span> 空きコマを設定
+        </div>
+        <span class="stepper-pill">ステップ 2 / 2</span>
+      </div>
+
+      <div class="tt-toolbar">
+        <button id="btn-onb-semester" class="semester-pill">学期切替: 2026 後期</button>
+        <span id="onb-free-count-chip" class="chip chip-free">🟢 空きコマ: 0枠</span>
+      </div>
+
+      <div class="full-tt-card">
+        <table class="full-tt-table">
+          <thead>
+            <tr>
+              <th></th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th>
+            </tr>
+          </thead>
+          <tbody id="onb-timetable-body"></tbody>
+        </table>
+      </div>
+
+      <div class="tip-banner">
+        <span class="tip-banner-icon">💡</span>
+        <div>
+          <div class="tip-banner-title">空きコマをタップして選択</div>
+          <div>選択すると、同じ時間が空いている人数が表示されます。1つ以上選んで「決定」してください。</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:14px;">
+        <button id="btn-onb-tt-finish" class="btn btn-teal-cta btn-block">登録する</button>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SCREEN 5: メインアプリシェル (5タブ Bottom Navigation)
+         ======================================================================= -->
+    <div id="app-shell" class="screen hidden" style="padding:0; overflow:hidden;">
+
+      <!-- Header -->
+      <header class="app-header">
+        <div class="app-header-row">
+          <button id="btn-header-left" class="icon-btn-circle" title="ヘルプ / ルール">?</button>
+
+          <div class="header-title-center">
+            <span id="header-mascot"></span>
+            <span class="header-sparkles">✦</span>
+            <span id="header-title-text">おすすめ</span>
+            <span class="header-sparkles">✦</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button id="btn-header-right" class="icon-btn-circle" title="フィルター / 設定">⚙️</button>
+          </div>
+        </div>
+
+        <!-- マッチング画面用 サブタブ (Figma Frames 8, 9, 10) -->
+        <div id="matching-subtabs" class="sub-tab-bar hidden">
+          <button class="sub-tab-btn active" data-subtab="matched">マッチした相手の一覧</button>
+          <button class="sub-tab-btn" data-subtab="unmatched">アンマッチ履歴</button>
+          <button class="sub-tab-btn" data-subtab="urgent">今日どうしても会いたい！</button>
+        </div>
+
+        <!-- マイページ用 サブタブ (Figma Frame 13 + Slide 24フレンド/ブロック) -->
+        <div id="mypage-subtabs" class="sub-tab-bar hidden">
+          <button class="sub-tab-btn active" data-mpsub="profile">プロフィール</button>
+          <button class="sub-tab-btn" data-mpsub="friends">フレンド一覧</button>
+          <button class="sub-tab-btn" data-mpsub="blocked">ブロック管理</button>
+        </div>
+      </header>
+
+      <!-- Tab Content Area -->
+      <div class="tab-view-area">
+
+        <!-- Tab 1: おすすめ (Figma Frame 7 + Tinder Swipe Deck) -->
+        <div id="tab-recommend">
+          <div id="active-filter-banner" class="info-banner-box hidden" style="padding:7px 10px; justify-content:space-between;">
+            <span id="active-filter-text">フィルター適用中</span>
+            <button id="btn-clear-filter-inline" class="btn btn-soft btn-sm" style="padding:3px 8px;">解除</button>
+          </div>
+
+          <div id="swipe-deck-container" class="swipe-deck-wrap"></div>
+
+          <div id="recommend-empty-state" class="auth-card hidden" style="margin: 24px 4px; text-align:center;">
+            <div style="font-size:2.6rem;">🌱</div>
+            <h3 style="margin:8px 0 6px; color:var(--teal-deep);">すべての候補を確認しました</h3>
+            <p style="font-size:0.78rem; color:var(--text-sub); margin-bottom:14px;">
+              現在設定中の学期・条件に一致する未確認の学生は以上です。<br>
+              フィルターや時間割を変更するか、アンマッチ履歴をリセットして再度お試しください。
+            </p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button id="btn-rec-open-filter" class="btn btn-outline-teal btn-sm">絞り込みフィルターを調整</button>
+              <button id="btn-rec-reset-unmatch" class="btn btn-soft btn-sm">アンマッチ履歴をクリアして再表示</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: マッチング一覧 / アンマッチ履歴 / 今日どうしても会いたい！ -->
+        <div id="tab-matching" class="hidden">
+          <!-- Subview A: マッチした相手の一覧 -->
+          <div id="subview-matched">
+            <div class="section-action-bar">
+              <span>マッチ成立した相手 (<span id="matched-count-num">0</span>)</span>
+              <span style="font-size:0.7rem; color:var(--text-sub);">タップで詳細・フレンド設定</span>
+            </div>
+            <div id="matched-list-container"></div>
+            <div class="tip-banner">
+              <span class="tip-banner-icon">💡</span>
+              <div>
+                <div class="tip-banner-title">ポイント</div>
+                <div>同じ空きコマの人とつながりやすくなります！素敵な出会いを見つけましょう。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subview B: アンマッチ履歴 -->
+          <div id="subview-unmatched" class="hidden">
+            <div class="info-banner-box">
+              <span style="font-size:1.1rem;">ℹ️</span>
+              <span>あなたが「アンライク（アンマッチ）」した相手の一覧です。同じ学期中はおすすめに再表示されません。</span>
+            </div>
+            <div class="section-action-bar">
+              <span>履歴 (<span id="unmatched-count-num">0</span>)</span>
+              <button id="btn-clear-unmatched" class="btn btn-danger-soft btn-sm">🗑️ すべて削除</button>
+            </div>
+            <div class="unmatched-search-row">
+              <label for="unmatched-day-filter">曜日で検索</label>
+              <select id="unmatched-day-filter" class="form-control">
+                <option value="">すべての曜日</option>
+                <option value="mon">月曜</option>
+                <option value="tue">火曜</option>
+                <option value="wed">水曜</option>
+                <option value="thu">木曜</option>
+                <option value="fri">金曜</option>
+              </select>
+              <button id="btn-unmatched-day-search" class="btn btn-teal-cta btn-sm">検索</button>
+            </div>
+            <div id="unmatched-list-container"></div>
+          </div>
+
+          <!-- Subview C: 今日どうしても会いたい！ -->
+          <div id="subview-urgent" class="hidden">
+            <div class="info-banner-box">
+              <span style="font-size:1.1rem;">⚡</span>
+              <span>あなたが「今日どうしても会いたい！」ONの本気度が高い人を表示しています。気になる相手は、すぐに会えるかも。</span>
+            </div>
+            <div class="section-action-bar">
+              <span>🕒 今すぐ会えそうなお相手</span>
+              <span id="urgent-mode-badge" class="chip chip-urgent">ON</span>
+            </div>
+            <div id="urgent-list-container"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: 時間割 (Figma Frame 15) -->
+        <div id="tab-timetable" class="hidden">
+          <div class="tt-toolbar">
+            <button id="btn-main-semester" class="semester-pill">学期切替: 2026 後期</button>
+            <span id="main-free-count-chip" class="chip chip-free">🟢 空きコマ: 0枠</span>
+          </div>
+
+          <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:8px;">
+            <button class="btn btn-soft btn-sm preset-tt-btn" data-preset="kyoai">🎓 標準(木2空き)</button>
+            <button class="btn btn-soft btn-sm preset-tt-btn" data-preset="freshman">📘 1年次例</button>
+            <button class="btn btn-soft btn-sm preset-tt-btn" data-preset="clear">🗑️ クリア</button>
+          </div>
+
+          <div class="full-tt-card">
+            <table class="full-tt-table">
+              <thead>
+                <tr><th></th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th></tr>
+              </thead>
+              <tbody id="main-timetable-body"></tbody>
+            </table>
+          </div>
+
+          <div class="tip-banner">
+            <span class="tip-banner-icon">💡</span>
+            <div>
+              <div class="tip-banner-title">空きコマをタップして登録しよう！</div>
+              <div>空いている時間を登録すると、同じ時間が空いている人とマッチングしやすくなります。（遠隔〜通常授業間は対象外）</div>
+            </div>
+          </div>
+
+          <button id="btn-main-tt-save" class="btn btn-teal-cta btn-block" style="margin-top:12px;">登録する</button>
+        </div>
+
+        <!-- Tab 4: チャット一覧 (Figma Frame 11) -->
+        <div id="tab-chat" class="hidden">
+          <div id="chat-list-panel">
+            <div class="info-banner-box">
+              <span style="font-size:1.1rem;">ℹ️</span>
+              <span>マッチした相手とメッセージのやりとりができます。ていねいなやりとりを心がけましょう！</span>
+            </div>
+            <div id="chat-threads-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab 5: マイページ (Figma Frame 13 + Friends + Block list) -->
+        <div id="tab-profile" class="hidden">
+          <!-- Subview: プロフィール -->
+          <div id="mp-sub-profile">
+            <div class="auth-card" style="margin:0 0 12px; text-align:center;">
+              <div style="font-size:0.82rem; font-weight:800; color:var(--teal-deep); margin-bottom:8px;">プロフィール写真</div>
+              <div class="avatar-upload-box" style="margin:0;">
+                <label class="avatar-circle-lg" for="mp-avatar-file" title="写真をタップして変更できます">
+                  <img id="mp-avatar-preview" src="" alt="プロフィール写真">
+                  <span class="avatar-cam-badge">📷</span>
+                </label>
+                <input type="file" id="mp-avatar-file" accept="image/*" class="hidden">
+                <button type="button" id="btn-mp-random-avatar" class="btn btn-soft btn-sm" style="margin-top:8px;">🎨 アイコン切替</button>
+                <div style="font-size:0.66rem; color:var(--text-muted); margin-top:4px;">※写真をタップして変更できます（匿名可）</div>
+              </div>
+            </div>
+
+            <div class="profile-row-card" data-edit-field="name">
+              <div class="profile-row-left">
+                <span>👤</span>
+                <span class="profile-row-label">名前</span>
+                <span id="mp-val-name" class="profile-row-val">--</span>
+              </div>
+              <span style="color:var(--text-muted);">›</span>
+            </div>
+
+            <div class="profile-row-card" data-edit-field="dept_grade">
+              <div class="profile-row-left">
+                <span>🎓</span>
+                <span class="profile-row-label">大学・学部・学年</span>
+                <span id="mp-val-dept-grade" class="profile-row-val">--</span>
+              </div>
+              <span style="color:var(--text-muted);">›</span>
+            </div>
+
+            <div class="profile-row-card" data-edit-field="gender">
+              <div class="profile-row-left">
+                <span>⚧️</span>
+                <span class="profile-row-label">性別 (任意)</span>
+                <span id="mp-val-gender" class="profile-row-val">--</span>
+              </div>
+              <span style="color:var(--text-muted);">›</span>
+            </div>
+
+            <div class="profile-row-card" data-edit-field="hobbies">
+              <div class="profile-row-left">
+                <span>✨</span>
+                <span class="profile-row-label">趣味</span>
+                <span id="mp-val-hobbies" class="profile-row-val">--</span>
+              </div>
+              <span style="color:var(--text-muted);">›</span>
+            </div>
+
+            <div class="profile-row-card" data-edit-field="bio">
+              <div class="profile-row-left">
+                <span>⭐</span>
+                <span class="profile-row-label">自己紹介</span>
+                <span id="mp-val-bio" class="profile-row-val" style="font-weight:400;">--</span>
+              </div>
+              <span style="color:var(--text-muted);">›</span>
+            </div>
+
+            <div class="profile-row-card" style="cursor:default;">
+              <div class="profile-row-left" style="align-items:center;">
+                <span>📢</span>
+                <div>
+                  <div style="font-size:0.78rem; font-weight:800; color:var(--text-main);">今日どうしても会いたい！の設定</div>
+                  <div id="mp-urgent-status-label" style="font-size:0.68rem; color:var(--teal-deep); font-weight:700;">オン</div>
+                </div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="mp-urgent-toggle">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div style="font-size:0.66rem; color:var(--text-muted); padding: 0 6px 12px;">
+              オンにすると、相手に「今日どうしても会いたい！」と表示できます。
+            </div>
+
+            <button id="btn-mp-save-all" class="btn btn-teal-deep btn-block">保存する</button>
+          </div>
+
+          <!-- Subview: フレンド一覧 (Slide 24 フレンド機能) -->
+          <div id="mp-sub-friends" class="hidden">
+            <div class="info-banner-box">
+              <span>🤝</span>
+              <span>マッチした相手やよく遊ぶ友達をフレンド登録して管理できます。</span>
+            </div>
+            <div id="friends-list-container"></div>
+          </div>
+
+          <!-- Subview: ブロック管理 (Slide 24 ブロック機能) -->
+          <div id="mp-sub-blocked" class="hidden">
+            <div class="info-banner-box">
+              <span>🚫</span>
+              <span>ブロックした相手はおすすめ・マッチング・チャットから非表示になります。</span>
+            </div>
+            <div id="blocked-list-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Bar (Figma 5 Tabs) -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-nav="recommend">
+          <div class="nav-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <span class="nav-label">おすすめ</span>
+        </button>
+        <button class="nav-item" data-nav="matching">
+          <div class="nav-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+            <span id="nav-badge-matching" class="nav-badge hidden">0</span>
+          </div>
+          <span class="nav-label">マッチング</span>
+        </button>
+        <button class="nav-item" data-nav="timetable">
+          <div class="nav-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+          </div>
+          <span class="nav-label">時間割</span>
+        </button>
+        <button class="nav-item" data-nav="chat">
+          <div class="nav-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="8" cy="10" r="0.8" fill="currentColor"/><circle cx="12" cy="10" r="0.8" fill="currentColor"/><circle cx="16" cy="10" r="0.8" fill="currentColor"/></svg>
+            <span id="nav-badge-chat" class="nav-badge hidden">0</span>
+          </div>
+          <span class="nav-label">チャット</span>
+        </button>
+        <button class="nav-item" data-nav="profile">
+          <div class="nav-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+          </div>
+          <span class="nav-label">マイページ</span>
+        </button>
+      </nav>
+
+      <button id="btn-header-urgent-pill" class="urgent-quick-pill floating-urgent-toggle" title="今日すぐ会いたいモード切替">
+        <span>⚡</span><span id="header-urgent-text">今日会える</span>
+      </button>
+
+      <!-- Chat Conversation Detail Overlay (Figma Frame 12) -->
+      <div id="chat-room-overlay" class="screen hidden" style="position:absolute; inset:0; z-index:60;">
+        <div class="chat-room-wrap">
+          <div class="chat-room-header">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button id="btn-chat-room-back" class="icon-btn-circle" aria-label="チャット一覧へ">←</button>
+              <img id="chat-partner-avatar" class="list-avatar" style="width:40px; height:40px;" src="" alt="">
+              <div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span id="chat-partner-name" style="font-weight:800; font-size:0.95rem;">--</span>
+                  <span id="chat-partner-friend-tag" class="chip chip-friend hidden" style="padding:1px 6px; font-size:0.62rem;">⭐ フレンド</span>
+                </div>
+                <div id="chat-partner-meta" style="font-size:0.68rem; color:var(--text-sub);">--</div>
+              </div>
+            </div>
+            <button id="btn-chat-room-menu" class="icon-btn-circle" aria-label="相手メニュー">⋮</button>
+          </div>
+
+          <div id="chat-messages-area" class="chat-messages-area"></div>
+
+          <div class="chat-quick-replies">
+            <button class="quick-reply-chip" data-msg="今日木2の空きコマ空いてますか？😊">今日木2空いてますか？</button>
+            <button class="quick-reply-chip" data-msg="学食かカフェ行きませんか？☕">学食/カフェ行きませんか？</button>
+            <button class="quick-reply-chip" id="btn-send-free-card">📅 共通空きコマを共有</button>
+          </div>
+
+          <form id="chat-send-form" class="chat-composer">
+            <input type="text" id="chat-input" class="chat-input-pill" placeholder="メッセージを入力...">
+            <button type="submit" class="btn btn-teal-deep btn-sm" style="padding:9px 14px;">送信 ➤</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         OVERLAY: マッチング成功！ (Figma Frame 14)
+         ======================================================================= -->
+    <div id="overlay-match-success" class="match-success-overlay hidden">
+      <div id="match-success-mascot"></div>
+      <h2 style="font-size:1.7rem; font-weight:900; color:var(--teal-deep); margin:8px 0 4px;">
+        <span style="color:var(--teal-cta);">ヽ</span> マッチング成功！ <span style="color:var(--yellow-mascot);">ノ</span>
+      </h2>
+      <div id="match-success-slots" class="chip chip-free" style="margin-top:4px;"></div>
+
+      <div class="match-avatars-pair">
+        <img id="match-avatar-me" class="match-avatar-lg" src="" alt="あなた">
+        <div style="font-size:2rem; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.1));">🩵💛</div>
+        <img id="match-avatar-partner" class="match-avatar-lg" src="" alt="お相手">
+      </div>
+
+      <p id="match-success-text" style="font-size:0.88rem; font-weight:700; color:var(--text-main); margin:0 0 22px;">
+        さっそくメッセージしてみましょう！
+      </p>
+
+      <div style="width:100%; max-width:290px; display:flex; flex-direction:column; gap:10px;">
+        <button id="btn-match-start-chat" class="btn btn-teal-deep btn-block">💬 チャットを始める</button>
+        <button id="btn-match-later" class="btn btn-outline-teal btn-block">あとで</button>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         MODALS: Google Chooser / Consent / Timetable Slot / Filter / Detail / Edit
+         ======================================================================= -->
+
+    <!-- Modal: Google Account Chooser (Figma Frame 3) -->
+    <div id="modal-google-chooser" class="modal-overlay hidden">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <button id="btn-close-gchooser" class="icon-btn-circle">✕</button>
+          <span style="font-weight:700; font-size:0.86rem;">Google でログイン</span>
+          <span style="width:34px;"></span>
+        </div>
+        <div style="text-align:center; margin-bottom:14px;">
+          <div style="font-size:2rem;">🗓️⏰</div>
+          <h3 style="margin:4px 0 2px; font-size:1.15rem; color:var(--teal-deep);">アカウントの選択</h3>
+          <div style="font-size:0.74rem; color:var(--text-sub);">「空きコマッチング」に移動</div>
+        </div>
+
+        <div id="google-accounts-list"></div>
+
+        <div class="form-group" style="margin-top:10px;">
+          <label class="form-label" style="font-size:0.72rem;">別の学内アカウントでテストする</label>
+          <div style="display:flex; gap:6px;">
+            <input type="email" id="custom-google-email" class="form-control" placeholder="name@c.ac.jp">
+            <button id="btn-use-custom-google" class="btn btn-teal-cta btn-sm">次へ</button>
+          </div>
+          <div id="gchooser-error" style="color:var(--danger-text); font-size:0.72rem; font-weight:700; margin-top:4px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Google OAuth Consent (Figma Frame 4) -->
+    <div id="modal-google-consent" class="modal-overlay hidden">
+      <div class="modal-sheet">
+        <div style="text-align:center; margin-bottom:12px;">
+          <div style="font-size:0.86rem; font-weight:700; margin-bottom:8px;">Google でログイン</div>
+          <div style="font-size:1.9rem;">📅⏱️</div>
+          <h3 style="font-size:1rem; color:var(--text-main); margin:8px 0;">
+            空きコマッチング が Google アカウントへのアクセスをリクエストしています
+          </h3>
+          <div id="consent-selected-chip" class="chip chip-dept"></div>
+        </div>
+
+        <div style="background:#ffffff; border-radius:14px; border:1px solid var(--border-soft); padding:10px 12px; font-size:0.76rem; margin-bottom:12px;">
+          <div style="font-weight:700; margin-bottom:8px;">空きコマッチング に以下を許可します:</div>
+          <div style="margin-bottom:6px;">👤 Google アカウントの基本情報の表示</div>
+          <div style="margin-bottom:6px;">✉️ Google アカウントのメールアドレスの表示</div>
+          <div>📆 Google カレンダーの予定の表示と管理</div>
+        </div>
+
+        <p style="font-size:0.68rem; color:var(--text-muted); line-height:1.45; margin-bottom:14px;">
+          学内ドメイン判定により大学が自動判別されます（大学名の手入力は不要です）。
+        </p>
+
+        <div style="display:flex; justify-content:space-between; gap:10px;">
+          <button id="btn-consent-cancel" class="btn btn-outline-teal" style="flex:1;">キャンセル</button>
+          <button id="btn-consent-continue" class="btn btn-teal-cta" style="flex:1;">続行</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Timetable Slot Editor -->
+    <div id="modal-slot-editor" class="modal-overlay hidden">
+      <div class="modal-sheet">
+        <h3 id="slot-modal-title" style="margin:0 0 4px; color:var(--teal-deep);">木曜 2限 の編集</h3>
+        <p style="margin:0 0 12px; font-size:0.72rem; color:var(--text-sub);">授業・サークル・遠隔授業の登録、または空きコマへ設定します。</p>
+
+        <div class="form-group">
+          <label class="form-label">種別</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.76rem;">
+            <label class="chip chip-dept" style="padding:8px; cursor:pointer; justify-content:flex-start;">
+              <input type="radio" name="slot-type" value="in_person" checked> 📘 通常授業(対面)
+            </label>
+            <label class="chip" style="background:var(--tt-orange-bg); color:var(--tt-orange-text); padding:8px; cursor:pointer; justify-content:flex-start;">
+              <input type="radio" name="slot-type" value="club"> 🏀 サークル・活動
+            </label>
+            <label class="chip" style="background:#f3e8ff; color:#6b21a8; padding:8px; cursor:pointer; justify-content:flex-start;">
+              <input type="radio" name="slot-type" value="remote"> 💻 遠隔授業
+            </label>
+            <label class="chip chip-free" style="padding:8px; cursor:pointer; justify-content:flex-start;">
+              <input type="radio" name="slot-type" value="empty"> 🟢 空きにする
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">講義名 / 活動名</label>
+          <input type="text" id="slot-course-name" class="form-control" placeholder="例) DX事情Ⅰ / 情報倫理 / バスケサークル">
+          <div id="slot-quick-presets" style="display:flex; gap:4px; flex-wrap:wrap; margin-top:6px;"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">教室・ステータスラベル (任意)</label>
+          <input type="text" id="slot-room-badge" class="form-control" placeholder="例) 1206 / 1101 / 済 / 未登録">
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button id="btn-slot-cancel" class="btn btn-outline-teal" style="flex:1;">閉じる</button>
+          <button id="btn-slot-save" class="btn btn-teal-cta" style="flex:1;">決定</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: フィルター検索 (Slide 24 フィルター検索 vs やらないこと明示) -->
+    <div id="modal-filter" class="modal-overlay hidden">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0; color:var(--teal-deep);">条件フィルター</h3>
+          <button id="btn-filter-close" class="icon-btn-circle">✕</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">共通空きコマの曜日</label>
+          <select id="filter-day" class="form-control">
+            <option value="">すべての曜日</option>
+            <option value="mon">月曜</option>
+            <option value="tue">火曜</option>
+            <option value="wed">水曜</option>
+            <option value="thu">木曜（活動日・木2あり）</option>
+            <option value="fri">金曜</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">学部で絞り込み</label>
+          <select id="filter-dept" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">学年で絞り込み</label>
+          <select id="filter-grade" class="form-control">
+            <option value="">すべての学年</option>
+            <option value="1年">1年</option>
+            <option value="2年">2年</option>
+            <option value="3年">3年</option>
+            <option value="4年">4年</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="display:flex; flex-direction:column; gap:8px;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="filter-urgent-only"> ⚡ 「今日会える！」のみ表示
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="filter-friends-only"> ⭐ フレンド登録済みのみ表示（一覧用）
+          </label>
+        </div>
+
+        <div class="tip-banner" style="margin-top:8px;">
+          <span class="tip-banner-icon">🛡️</span>
+          <div style="font-size:0.68rem;">
+            <strong>仕様ポリシー（Slide 24）：</strong>
+            公平性・プライバシー保護のため、<strong>性別指定フィルタ</strong>・<strong>名前検索</strong>・<strong>評価レビュー</strong>は設けていません。
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button id="btn-filter-reset" class="btn btn-soft" style="flex:1;">リセット</button>
+          <button id="btn-filter-apply" class="btn btn-teal-deep" style="flex:1;">適用する</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Partner Detail Sheet (マッチ相手詳細・フレンド・ブロック) -->
+    <div id="modal-partner-detail" class="modal-overlay hidden">
+      <div class="modal-sheet" id="partner-detail-content"></div>
+    </div>
+
+    <!-- Modal: MyPage Profile Field Editor -->
+    <div id="modal-profile-edit" class="modal-overlay hidden">
+      <div class="modal-sheet">
+        <h3 id="mp-edit-title" style="margin:0 0 12px; color:var(--teal-deep);">プロフィール編集</h3>
+        <div id="mp-edit-body"></div>
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button id="btn-mp-edit-cancel" class="btn btn-outline-teal" style="flex:1;">キャンセル</button>
+          <button id="btn-mp-edit-save" class="btn btn-teal-deep" style="flex:1;">変更する</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Settings & Demo Control -->
+    <div id="modal-settings" class="modal-overlay hidden">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="margin:0; color:var(--teal-deep);">アプリ設定・テスト管理</h3>
+          <button id="btn-settings-close" class="icon-btn-circle">✕</button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="info-banner-box" style="margin:0;">
+            <span>🏫</span>
+            <div style="font-size:0.74rem;">
+              ログイン中: <strong id="settings-email-display">--</strong><br>
+              大学自動判別: <strong id="settings-uni-display">--</strong>
+            </div>
+          </div>
+          <button id="btn-open-blocked-from-settings" class="btn btn-soft btn-block">🚫 ブロックした相手を管理</button>
+          <button id="btn-reset-demo-data" class="btn btn-outline-teal btn-block">🔄 デモデータを初期状態に戻す</button>
+          <button id="btn-logout" class="btn btn-danger-soft btn-block">🚪 ログアウト（スタート画面へ）</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Help & App Rules -->
+    <div id="modal-help" class="modal-overlay hidden">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0; color:var(--teal-deep);">空きコマッチングとは？</h3>
+          <button id="btn-help-close" class="icon-btn-circle">✕</button>
+        </div>
+        <div style="font-size:0.76rem; color:var(--text-main); line-height:1.6;">
+          <p style="margin-top:0;">
+            <strong>📌 コンセプト：</strong><br>
+            同じキャンパス内で「空きコマ」が被っている学生同士が、性別や既存の交友関係を問わず気軽にマッチングできる学内限定アプリです。
+          </p>
+          <p>
+            <strong>🟢 空きコマの判定ルール：</strong><br>
+            ・対象：<strong>授業と授業の間</strong>、<strong>授業とサークル・校内活動の間</strong><br>
+            ・対象外：登校前、放課後、および<strong>通常授業〜遠隔授業の合間</strong>
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>🚫 安心設計：</strong><br>
+            ・アンライクした相手はその学期中おすすめに再表示されません<br>
+            ・ブロック機能／匿名ニックネーム／写真自由対応<br>
+            ・評価レビュー機能や性別指定検索はありません
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-bar" class="toast-bar">通知</div>
+
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
