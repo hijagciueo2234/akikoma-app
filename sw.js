@@ -1,4 +1,4 @@
-const CACHE_VERSION = "akikoma-pwa-v1";
+const CACHE_VERSION = "akikoma-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
